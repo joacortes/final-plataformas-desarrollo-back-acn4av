@@ -3,11 +3,13 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/database");
+const usuarioRoutes = require("./routes/usuarioRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/usuarios", usuarioRoutes);
 
 app.get("/", (req, res) => {
     res.json({
