@@ -5,6 +5,7 @@ const cors = require("cors");
 const pool = require("./config/database");
 const usuarioRoutes = require("./routes/usuarioRoutes");
 const aseguradoRoutes = require("./routes/aseguradoRoutes");
+const coberturaRoutes = require("./routes/coberturaRoutes");
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/usuarios", usuarioRoutes);
 app.use("/api/asegurados", aseguradoRoutes);
+app.use("/api/coberturas", coberturaRoutes);
 
 app.get("/", (req, res) => {
     res.json({
