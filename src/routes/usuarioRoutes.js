@@ -33,4 +33,28 @@ router.get(
     }
 );
 
+router.get(
+    "/",
+    verificarToken,
+    verificarPassword,
+    verificarRol("admin"),
+    usuarioController.listar
+);
+
+router.post(
+    "/",
+    verificarToken,
+    verificarPassword,
+    verificarRol("admin"),
+    usuarioController.crear
+);
+
+router.delete(
+    "/:id",
+    verificarToken,
+    verificarPassword,
+    verificarRol("admin"),
+    usuarioController.desactivar
+);
+
 module.exports = router;
