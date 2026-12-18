@@ -23,3 +23,15 @@ exports.buscarPorId = async (id) => {
 
     return usuarios[0];
 };
+
+exports.actualizarPassword = async (id, password) => {
+    const [resultado] = await pool.execute(
+        `UPDATE usuarios
+         SET password = ?,
+             debe_cambiar_password = FALSE
+         WHERE id = ?`,
+        [password, id]
+    );
+
+    return resultado;
+};

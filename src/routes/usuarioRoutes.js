@@ -11,6 +11,12 @@ const router = express.Router();
 
 router.post("/login", usuarioController.login);
 
+router.patch(
+    "/cambiar-password",
+    verificarToken,
+    usuarioController.cambiarPassword
+);
+
 router.get("/perfil", verificarToken, (req, res) => {
     res.json(req.usuario);
 });
