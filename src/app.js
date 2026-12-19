@@ -7,6 +7,7 @@ const usuarioRoutes = require("./routes/usuarioRoutes");
 const aseguradoRoutes = require("./routes/aseguradoRoutes");
 const coberturaRoutes = require("./routes/coberturaRoutes");
 const polizaRoutes = require("./routes/polizaRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use("/api/usuarios", usuarioRoutes);
 app.use("/api/asegurados", aseguradoRoutes);
 app.use("/api/coberturas", coberturaRoutes);
 app.use("/api/polizas", polizaRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.get("/", (req, res) => {
     res.json({
